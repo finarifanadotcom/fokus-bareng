@@ -1,0 +1,253 @@
+.room-body { min-height: 100vh; display: flex; flex-direction: column; }
+
+.room-topbar {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 18px clamp(20px, 4vw, 48px);
+  border-bottom: 1px solid var(--line);
+}
+.leave-link {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--muted);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.leave-link:hover { color: var(--paper); }
+
+.room-heading { flex: 1; }
+.room-name {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.2rem;
+  margin: 0;
+}
+.room-tagline { margin: 2px 0 0; font-size: 0.82rem; color: var(--muted); }
+
+.sound-toggle {
+  background: var(--card);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  border-radius: 999px;
+  padding: 8px 16px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+.sound-toggle[aria-pressed="true"] { color: var(--amber); border-color: var(--amber); }
+
+.room-main {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 28px;
+  padding: clamp(20px, 4vw, 48px);
+  max-width: 1180px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.terrarium-panel {
+  background: linear-gradient(180deg, var(--card), var(--card-2));
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: clamp(24px, 4vw, 48px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 26px;
+  position: relative;
+  overflow: hidden;
+}
+.terrarium-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% -10%, var(--room-accent, var(--amber)) 0%, transparent 60%);
+  opacity: 0.13;
+  pointer-events: none;
+}
+
+.terrarium { width: min(220px, 46vw); color: var(--room-accent, var(--sage)); transition: color 0.6s ease; }
+.terrarium img { width: 100%; }
+.terrarium.is-wilted { color: #8b7a56; filter: saturate(0.7); }
+
+.phase-block { text-align: center; }
+.phase-label {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 10px;
+}
+.timer {
+  font-family: var(--font-mono);
+  font-size: clamp(2.6rem, 8vw, 4rem);
+  font-weight: 700;
+  margin: 0 0 18px;
+  letter-spacing: 0.02em;
+}
+
+.start-button {
+  background: var(--room-accent, var(--amber));
+  color: #14201c;
+  border: none;
+  border-radius: 999px;
+  padding: 14px 32px;
+  font-weight: 700;
+  font-size: 1rem;
+}
+.start-button[hidden] { display: none; }
+
+.side-panel { display: flex; flex-direction: column; gap: 22px; }
+
+.participants-block, .log-block {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 18px;
+}
+
+.participant-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.participant-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.88rem;
+}
+.lantern-dot {
+  width: 9px; height: 9px;
+  border-radius: 50%;
+  background: var(--sage);
+  flex-shrink: 0;
+}
+.participant-list li.is-distracted .lantern-dot { background: var(--rose); }
+.participant-list li.is-distracted { color: var(--rose); }
+
+.event-log {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 220px;
+  overflow-y: auto;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+/* ---- break chat ---- */
+.break-panel {
+  border-top: 1px solid var(--line);
+  background: var(--card);
+  padding: 22px clamp(20px, 4vw, 48px) 30px;
+}
+.break-panel-inner { max-width: 720px; margin: 0 auto; }
+
+.chat-log {
+  height: 160px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 0;
+  font-size: 0.9rem;
+}
+.chat-line { line-height: 1.4; }
+.chat-line .who { color: var(--amber); font-weight: 700; margin-right: 6px; }
+.chat-line.system { color: var(--muted); font-style: italic; }
+
+.emote-row { display: flex; gap: 8px; margin: 6px 0 14px; flex-wrap: wrap; }
+.emote-btn {
+  background: var(--card-2);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  width: 42px; height: 42px;
+  padding: 8px;
+  color: var(--paper);
+}
+.emote-btn:hover { border-color: var(--amber); }
+.emote-btn img { width: 100%; height: 100%; }
+
+.chat-form { display: flex; gap: 10px; }
+.chat-form input {
+  flex: 1;
+  background: var(--card-2);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--paper);
+  padding: 12px 14px;
+  font-family: var(--font-body);
+}
+.chat-form input:focus { outline: none; border-color: var(--amber); }
+.chat-form button {
+  background: var(--amber);
+  color: #14201c;
+  border: none;
+  border-radius: 10px;
+  padding: 0 20px;
+  font-weight: 700;
+}
+
+/* ---- wilt overlay ---- */
+.wilt-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 14, 12, 0.82);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 80;
+}
+.wilt-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 30px;
+  max-width: 340px;
+  text-align: center;
+}
+.wilt-card img { width: 110px; margin: 0 auto 16px; }
+.wilt-card p { line-height: 1.5; margin: 0 0 20px; }
+.wilt-card button {
+  background: var(--rose);
+  color: #14201c;
+  border: none;
+  border-radius: 999px;
+  padding: 10px 26px;
+  font-weight: 700;
+}
+
+/* ---- milestone toast ---- */
+.milestone-toast {
+  position: fixed;
+  top: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--card);
+  border: 1px solid var(--amber);
+  border-radius: 14px;
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: min(420px, 88vw);
+  z-index: 70;
+  box-shadow: 0 16px 40px rgba(0,0,0,0.4);
+  animation: toast-in 0.3s ease;
+}
+.milestone-toast img { width: 34px; height: 34px; flex-shrink: 0; }
+.milestone-toast p { margin: 0; font-size: 0.9rem; line-height: 1.4; }
+
+@keyframes toast-in {
+  from { opacity: 0; transform: translate(-50%, -10px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+@media (max-width: 860px) {
+  .room-main { grid-template-columns: 1fr; }
+}

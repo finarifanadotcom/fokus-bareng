@@ -1,0 +1,5 @@
+<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sprout reaction">
+  <path d="M24 40V22" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/>
+  <path d="M24 24c-8-2-12 3-13 9 8 1 12-3 13-9z" fill="currentColor"/>
+  <path d="M24 26c8-2 12 3 13 9-8 1-12-3-13-9z" fill="currentColor"/>
+</svg>

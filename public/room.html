@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>FokusBareng — room</title>
+<link rel="icon" href="data:," />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Karla:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/css/style.css" />
+<link rel="stylesheet" href="/css/room.css" />
+</head>
+<body class="room-body">
+
+  <div class="wilt-overlay" id="wilt-overlay" hidden>
+    <div class="wilt-card">
+      <img src="/assets/svg/plant-wilted.svg" alt="" />
+      <p id="wilt-message">Someone stepped out. The plant is wilting for the whole room.</p>
+      <button id="wilt-dismiss" type="button">Okay, noted</button>
+    </div>
+  </div>
+
+  <header class="room-topbar">
+    <a href="/" class="leave-link" id="leave-link">← back to lobby</a>
+    <div class="room-heading">
+      <p class="room-name" id="room-name">Room</p>
+      <p class="room-tagline" id="room-tagline"></p>
+    </div>
+    <button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="false">
+      <span id="sound-icon">♪ music off</span>
+    </button>
+  </header>
+
+  <main class="room-main">
+    <section class="terrarium-panel">
+      <div class="terrarium" id="terrarium">
+        <img id="plant-image" src="/assets/svg/plant-stage-0.svg" alt="Shared plant" />
+      </div>
+
+      <div class="phase-block">
+        <p class="phase-label" id="phase-label">waiting for company</p>
+        <p class="timer" id="timer">25:00</p>
+        <button class="start-button" id="start-button" type="button">Start a focus round</button>
+      </div>
+    </section>
+
+    <aside class="side-panel">
+      <div class="participants-block">
+        <p class="section-label small">In this room</p>
+        <ul class="participant-list" id="participant-list"></ul>
+      </div>
+
+      <div class="log-block">
+        <p class="section-label small">Room log</p>
+        <ul class="event-log" id="event-log"></ul>
+      </div>
+    </aside>
+  </main>
+
+  <section class="break-panel" id="break-panel" hidden>
+    <div class="break-panel-inner">
+      <p class="section-label small">Break chat — closes when focus starts again</p>
+      <div class="chat-log" id="chat-log"></div>
+      <div class="emote-row" id="emote-row">
+        <button class="emote-btn" data-emote="sprout" title="Sprout"><img src="/assets/svg/emote-sprout.svg" alt="Sprout reaction" /></button>
+        <button class="emote-btn" data-emote="coffee" title="Coffee"><img src="/assets/svg/emote-coffee.svg" alt="Coffee reaction" /></button>
+        <button class="emote-btn" data-emote="star" title="Nice one"><img src="/assets/svg/emote-star.svg" alt="Spark reaction" /></button>
+        <button class="emote-btn" data-emote="leaf-heart" title="Appreciate"><img src="/assets/svg/emote-leaf-heart.svg" alt="Leaf heart reaction" /></button>
+        <button class="emote-btn" data-emote="candle" title="Calm"><img src="/assets/svg/emote-candle.svg" alt="Candle reaction" /></button>
+        <button class="emote-btn" data-emote="rain" title="Mood"><img src="/assets/svg/emote-rain.svg" alt="Rain reaction" /></button>
+      </div>
+      <form class="chat-form" id="chat-form">
+        <input type="text" id="chat-input" placeholder="Say something to the room…" autocomplete="off" maxlength="240" />
+        <button type="submit">Send</button>
+      </form>
+    </div>
+  </section>
+
+  <div class="milestone-toast" id="milestone-toast" hidden>
+    <img src="/assets/svg/mascot-sprout.svg" alt="" />
+    <p id="milestone-text"></p>
+  </div>
+
+  <!-- floating helper -->
+  <div class="helper-widget" id="helper-widget">
+    <button class="helper-toggle" id="helper-toggle" type="button" aria-label="Open help">
+      <img src="/assets/svg/mascot-sprout.svg" alt="" />
+    </button>
+    <div class="helper-panel" id="helper-panel" hidden>
+      <div class="helper-panel-head">
+        <img src="/assets/svg/mascot-sprout.svg" alt="" />
+        <div>
+          <p class="helper-name">Sprout</p>
+          <p class="helper-sub">answers the basics, no small talk</p>
+        </div>
+        <button class="helper-close" id="helper-close" type="button" aria-label="Close">×</button>
+      </div>
+      <div class="helper-log" id="helper-log"></div>
+      <form class="helper-form" id="helper-form">
+        <input type="text" id="helper-input" placeholder="Ask about rooms, wilting, privacy…" autocomplete="off" />
+        <button type="submit">Ask</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/chatbot.js"></script>
+  <script src="/js/room.js"></script>
+</body>
+</html>

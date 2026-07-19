@@ -1,0 +1,8 @@
+<svg viewBox="0 0 200 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A small sprout has appeared">
+  <path d="M60 130h80l-8 60a10 10 0 0 1-10 8H78a10 10 0 0 1-10-8z" fill="none" stroke="#C7B79A" stroke-width="3" opacity="0.5"/>
+  <path d="M64 150h72l-6 44a8 8 0 0 1-8 6H78a8 8 0 0 1-8-6z" fill="#8A5A3B"/>
+  <ellipse cx="100" cy="150" rx="36" ry="7" fill="#6E4429"/>
+  <path d="M100 150c0-14 0-14 0-24" stroke="currentColor" stroke-width="5" stroke-linecap="round" fill="none"/>
+  <path d="M100 128c-10-4-16 2-18 10 10 2 16-2 18-10z" fill="currentColor"/>
+  <path d="M100 130c10-4 16 3 17 11-10 1-15-3-17-11z" fill="currentColor"/>
+</svg>
